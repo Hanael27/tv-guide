@@ -1,0 +1,150 @@
+@use 'variables' as *;
+
+.detail-section {
+  padding-block: $sp-8 $sp-12;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-1;
+  font-family: $font-mono;
+  font-size: $fs-xs;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $color-text-muted;
+  margin-bottom: $sp-6;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-accent;
+  }
+}
+
+.show-detail {
+  display: grid;
+  gap: $sp-6;
+  grid-template-columns: 1fr;
+
+  @include tablet {
+    grid-template-columns: 260px 1fr;
+    gap: $sp-8;
+  }
+}
+
+.show-detail__poster {
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: $border-thin;
+  aspect-ratio: 2 / 3;
+  background: $color-surface;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.show-detail__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $sp-4;
+  margin-bottom: $sp-3;
+}
+
+.show-detail__title {
+  font-size: $fs-xl;
+}
+
+.show-detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2;
+  margin-bottom: $sp-5;
+}
+
+.show-detail__summary {
+  color: $color-text-muted;
+  max-width: 70ch;
+  margin-bottom: $sp-6;
+
+  p {
+    margin-bottom: $sp-3;
+  }
+}
+
+// Ficha de datos clave-valor, tono "expediente"
+.fact-sheet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $sp-4;
+  border-top: $border-thin;
+  border-bottom: $border-thin;
+  padding-block: $sp-5;
+  margin-bottom: $sp-8;
+
+  @include tablet {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  dt {
+    font-family: $font-mono;
+    font-size: $fs-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $color-text-muted;
+    margin-bottom: $sp-1;
+  }
+
+  dd {
+    font-size: $fs-base;
+    font-weight: 500;
+  }
+}
+
+.cast-heading {
+  font-size: $fs-md;
+  margin-bottom: $sp-4;
+}
+
+.cast-row {
+  display: flex;
+  gap: $sp-4;
+  overflow-x: auto;
+  padding-bottom: $sp-3;
+  scrollbar-width: thin;
+}
+
+.cast-card {
+  flex: 0 0 110px;
+  text-align: center;
+}
+
+.cast-card__photo {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $color-surface;
+  margin-bottom: $sp-2;
+  border: $border-thin;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.cast-card__name {
+  font-size: $fs-sm;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cast-card__role {
+  font-size: $fs-xs;
+  color: $color-text-muted;
+}

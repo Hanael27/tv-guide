@@ -1,0 +1,31 @@
+@use 'variables' as *;
+
+.site-footer {
+  border-top: $border-thin;
+  padding-block: $sp-6;
+  margin-top: $sp-8;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-2;
+  font-family: $font-mono;
+  font-size: $fs-xs;
+  color: $color-text-muted;
+
+  @include tablet {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: $color-border;
+
+    &:hover {
+      color: $color-text;
+      text-decoration-color: $color-accent;
+    }
+  }
+}

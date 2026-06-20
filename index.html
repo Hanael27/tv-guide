@@ -1,0 +1,82 @@
+<!--
+  IMPORTANTE: este sitio debe servirse con un servidor local (http://...)
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TV Guide — Descubre series con TVMaze</title>
+  <meta name="description" content="Explora y busca series de televisión usando datos en vivo de TVMaze API.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark" aria-hidden="true">▣</span>
+        <span class="brand__name">TV Guide</span>
+        <span class="brand__suffix">vía TVMaze</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="index.html" aria-current="page">Inicio</a></li>
+          <li><a class="main-nav__link" href="#" aria-disabled="true" title="Próximamente">Mis favoritos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="hero-eyebrow tag">Catálogo en vivo · TVMaze API</p>
+        <h1 class="hero-title">Encuentra tu próxima <em>serie</em> favorita</h1>
+        <p class="hero-subtitle">
+          Busca por título y consulta información actualizada: calificación, géneros,
+          cadena de transmisión y reparto, todo obtenido en tiempo real.
+        </p>
+
+        <form class="search-form" id="search-form" role="search">
+          <label for="search-input" class="visually-hidden">Buscar serie por título</label>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Buscar por título, ej. Breaking Bad"
+            autocomplete="off"
+            minlength="2"
+          >
+          <button type="submit" class="search-submit">Buscar</button>
+        </form>
+        <button type="button" id="search-clear" class="search-clear">Limpiar búsqueda y ver populares</button>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="section-title">Populares ahora</h2>
+          <span class="section-count" id="section-count"></span>
+        </div>
+        <div class="show-grid" id="show-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Proyecto educativo · Datos cortesía de <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener">TVMaze API</a></p>
+      <p>Borrador en desarrollo — sujeto a mejoras</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.7/axios.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

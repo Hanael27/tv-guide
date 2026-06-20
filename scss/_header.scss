@@ -1,0 +1,73 @@
+@use 'variables' as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba($color-bg, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: $border-thin;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-4;
+  padding-block: $sp-4;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: $sp-2;
+  font-family: $font-display;
+  font-size: $fs-md;
+  letter-spacing: 0.01em;
+
+  &__mark {
+    color: $color-accent;
+    font-size: $fs-lg;
+    line-height: 1;
+  }
+
+  &__name {
+    font-weight: 600;
+  }
+
+  &__suffix {
+    font-family: $font-mono;
+    font-size: $fs-xs;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+}
+
+.main-nav {
+  &__list {
+    display: flex;
+    gap: $sp-2;
+  }
+
+  &__link {
+    display: inline-block;
+    font-size: $fs-sm;
+    font-weight: 500;
+    padding: $sp-2 $sp-3;
+    border-radius: $radius-sm;
+    color: $color-text-muted;
+    transition: color $transition-fast, background-color $transition-fast;
+
+    &:hover {
+      color: $color-text;
+      background: $color-surface;
+    }
+
+    &[aria-current='page'] {
+      color: $color-bg;
+      background: $color-accent;
+    }
+  }
+}

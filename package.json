@@ -1,0 +1,13 @@
+{
+  "name": "tv-guide-tvmaze",
+  "version": "0.1.0",
+  "description": "Página informativa de series de TV consumiendo la API de TVMaze. Proyecto educativo / borrador.",
+  "scripts": {
+    "build:css": "sass scss/main.scss css/main.css --no-source-map --style=expanded",
+    "watch:css": "sass scss/main.scss css/main.css --no-source-map --style=expanded --watch"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0"
+  },
+  "license": "MIT"
+}
